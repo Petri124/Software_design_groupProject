@@ -12,6 +12,7 @@ Rt_frame.grid(row=0, column=2)
 #my clubs
 cen_frame = ttk.Frame(root, padding=15)
 cen_frame.grid(row=0, column=1)
+
 #profile
 Lt_frame = ttk.Frame(root, padding=15)
 Lt_frame.grid(row=0, column=0)
@@ -44,11 +45,18 @@ profile_bio.grid(row=4, column=0, sticky="ew")
 
 memberships_title = ttk.Label(profile_frame, text="Memberships", padding=5)
 memberships_title.grid(row=5, column=0, sticky="ew")
-memberships = tk.Listbox(profile_frame, height=2)
+memberships = ttk.Treeview(profile_frame, height=2)
 memberships.grid(row=6, column=0)
 
-clublist_title = ttk.Label(profile_frame, text="My clubs",padding=5)
-clublist_title.grid(row=7, column=0, sticky="ew")
-clublist = tk.Listbox(profile_frame, height=2)
-clublist.grid(row=8, column=0)
-tk.mainloop()
+#========my clubs========
+clublist_title = ttk.Label(cen_frame, text="My Clubs", padding=5)
+clublist_title.grid(row=0, column=0, sticky="ew")
+clublist = ttk.Treeview(cen_frame)
+clublist.grid(row=1, column=0)
+
+#=========Explore page=========
+explore_title = ttk.Label(Rt_frame, text="Explore Clubs", padding=5)
+explore_title.grid(row=0, column=0, sticky="ew")
+explore = ttk.Treeview(Rt_frame)
+explore.grid(row=1, column=0)
+root.mainloop()
