@@ -34,18 +34,41 @@ Profile_title.grid(row=0, column=0, sticky="new")
 Profile_picture = ttk.Frame(profile_frame, width=100, height=100, borderwidth=5, relief='solid')
 Profile_picture.grid(row=1, column=0, sticky="ew")
 
-Profile_name = ttk.Label(profile_frame, text="Name here", padding = 10)
+info_frame = ttk.Frame(profile_frame, padding=15)
+info_frame.grid(row=2, column=0, sticky="nw")
+
+Profile_name = ttk.Label(info_frame, text="Name here", padding = 10)
 Profile_name.grid(row=2, column=0, sticky="ew")
+edit_name_field = ttk.Entry(info_frame)
+edit_name_field.grid(row=2, column=0, sticky="ew")
+edit_name_field.grid_remove()
+edit_name_button = ttk.Button(info_frame,text="Edit")
+edit_name_button.grid(row=2, column=1, sticky="ew")
 
-Profile_ID = ttk.Label(profile_frame, text="student Id", padding = 10)
+Profile_ID = ttk.Label(info_frame, text="student Id", padding = 10)
 Profile_ID.grid(row=3, column=0, sticky="ew")
+edit_ID_field = ttk.Entry(info_frame)
+edit_ID_field.grid(row=3, column=0, sticky="ew")
+edit_ID_field.grid_remove()
+edit_ID_button = ttk.Button(info_frame,text="Edit")
+edit_ID_button.grid(row=3, column=1, sticky="ew")
 
-profile_bio = ttk.Label(profile_frame, text="Bio here", padding = 10)
-profile_bio.grid(row=4, column=0, sticky="ew")
+Profile_bio = ttk.Label(info_frame, text="Bio here", padding = 10)
+Profile_bio.grid(row=4, column=0, sticky="ew")
+edit_bio_field = ttk.Entry(info_frame)
+edit_bio_field.grid(row=4, column=0, sticky="ew")
+edit_bio_field.grid_remove()
+edit_bio_button = ttk.Button(info_frame,text="Edit")
+edit_bio_button.grid(row=4, column=1, sticky="ew")
 
-memberships_title = ttk.Label(profile_frame, text="Memberships", padding=5)
+memberships_title = ttk.Label(info_frame, text="Memberships", padding=5)
 memberships_title.grid(row=5, column=0, sticky="ew")
-memberships = ttk.Treeview(profile_frame, height=2)
+
+memberships = ttk.Treeview(profile_frame, columns=("name","host"), height=2, show="headings")
+memberships.heading("name", text="Name", anchor="w")
+memberships.heading("host", text="Host", anchor="w")
+memberships.column("name", width=100)
+memberships.column("host", width=100)
 memberships.grid(row=6, column=0)
 
 #========my clubs========
@@ -60,3 +83,25 @@ explore_title.grid(row=0, column=0, sticky="ew")
 explore = ttk.Treeview(Rt_frame)
 explore.grid(row=1, column=0)
 root.mainloop()
+
+#=========Functions===========
+def edit_item(item,item_entry, button_val):
+    if button_val.text == "Edit":
+        item.grid_remove()
+        item_entry.grid()
+        item_entry.set(item.text)
+        button_val.text="Save"
+    else:
+        newitem = item_entry.get()
+        item.text = newitem
+        item.grid()
+        item_entry.grid_remove()
+        button_val.text = "Edit"
+
+
+
+#========actions========
+
+edit_name_button.config(command=lambda b=edit_name_button: edit_item(Profile_name,edit_name_field, b))
+edit_ID_button.config(command=lambda b=edit_ID_button: edit_item(Profile_ID,edit_ID_field, b))
+edit_bio_button.config(command=lambda b=edit_bio_button: edit_item(Profile_bio,edit_bio_field, b))
