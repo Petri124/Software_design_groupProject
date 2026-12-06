@@ -12,20 +12,28 @@ notebook = ttk.Notebook(root, padding=10)
 notebook.grid(row=0, column=0, sticky="nsew")
 
 discover_tab = ttk.Frame(notebook, padding=15)
+map_tab = ttk.Frame(notebook, padding=15)
+notifications_tab = ttk.Frame(notebook, padding=15)
 profile_tab = ttk.Frame(notebook, padding=15)
+settings_tab = ttk.Frame(notebook, padding=15)
+
 
 notebook.add(discover_tab, text="Discover")
+notebook.add(map_tab, text="Map")
+notebook.add(notifications_tab, text="Notifications")
 notebook.add(profile_tab, text="Profile + My Clubs")
+notebook.add(settings_tab, text="Settings")
+
 
 #TAB 1
 #discover clubs
 discover_tab.columnconfigure(0, weight=1)
 discover_tab.rowconfigure(0, weight=1)
 
-Rt_frame = ttk.Frame(discover_tab, padding=10)
-Rt_frame.grid(row=0, column=0, sticky="nsew")
-Rt_frame.columnconfigure(0, weight=1)
-Rt_frame.rowconfigure(1, weight=1)
+disacover_frame = ttk.Frame(discover_tab, padding=10)
+disacover_frame.grid(row=0, column=0, sticky="nsew")
+disacover_frame.columnconfigure(0, weight=1)
+disacover_frame.rowconfigure(1, weight=1)
 
 #TAB 2
 #profile
@@ -33,38 +41,38 @@ profile_tab.columnconfigure(0, weight=1)
 profile_tab.columnconfigure(1, weight=2)
 profile_tab.rowconfigure(0, weight=1)
 
-Lt_frame = ttk.Frame(profile_tab, padding=10)
-Lt_frame.grid(row=0, column=0, sticky="nsew")
+profile_frame = ttk.Frame(profile_tab, padding=10)
+profile_frame.grid(row=0, column=0, sticky="nsew")
 
 #my clubs
-cen_frame = ttk.Frame(profile_tab, padding=10)
-cen_frame.grid(row=0, column=1, sticky="nsew")
-cen_frame.columnconfigure(0, weight=1)
-cen_frame.rowconfigure(1, weight=1)
+my_clubs_frame = ttk.Frame(profile_tab, padding=10)
+my_clubs_frame.grid(row=0, column=1, sticky="nsew")
+my_clubs_frame.columnconfigure(0, weight=1)
+my_clubs_frame.rowconfigure(1, weight=1)
 
 
 
 
 
 #=========Explore(Discover) page=========
-discover_title = ttk.Label(Rt_frame, text="Discover", padding=5)
+discover_title = ttk.Label(disacover_frame, text="Discover", padding=5)
 discover_title.grid(row=0, column=0, sticky="ew")
-discover = ttk.Treeview(Rt_frame)
+discover = ttk.Treeview(disacover_frame)
 discover.grid(row=1, column=0, sticky="nsew")
 
 
 
 #========profile==========
-profile_frame = ttk.Frame(Lt_frame, padding=15, borderwidth=5, relief='solid')
-profile_frame.grid(row=0, column=0, sticky="nw")
+profile_card = ttk.Frame(profile_frame, padding=15, borderwidth=5, relief='solid')
+profile_card.grid(row=0, column=0, sticky="nw")
 
-Profile_title = ttk.Label(profile_frame, text="Profile", padding = 20)
+Profile_title = ttk.Label(profile_card, text="Profile", padding = 20)
 Profile_title.grid(row=0, column=0, sticky="new")
 
-Profile_picture = ttk.Frame(profile_frame, width=100, height=100, borderwidth=5, relief='solid')
+Profile_picture = ttk.Frame(profile_card, width=100, height=100, borderwidth=5, relief='solid')
 Profile_picture.grid(row=1, column=0, sticky="ew")
 
-info_frame = ttk.Frame(profile_frame, padding=15)
+info_frame = ttk.Frame(profile_card, padding=15)
 info_frame.grid(row=2, column=0, sticky="nw")
 
 Profile_name = ttk.Label(info_frame, text="Name here", padding = 10)
@@ -102,9 +110,9 @@ memberships.column("host", width=100)
 memberships.grid(row=6, column=0)
 
 #========my clubs========
-clublist_title = ttk.Label(cen_frame, text="My Clubs", padding=5)
+clublist_title = ttk.Label(my_clubs_frame, text="My Clubs", padding=5)
 clublist_title.grid(row=0, column=0, sticky="ew")
-clublist = ttk.Treeview(cen_frame)
+clublist = ttk.Treeview(my_clubs_frame)
 clublist.grid(row=1, column=0)
 
 
