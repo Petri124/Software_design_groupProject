@@ -120,4 +120,5 @@ def build_discover_view(parent, app):
     create_club_button.config(command=app["open_create_club"])
 
     app["render_discover_cards"] = render_discover_cards
+    app["refresh_discover"] = render_discover_cards
     render_discover_cards()

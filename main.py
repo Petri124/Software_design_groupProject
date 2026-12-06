@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 from club_forms_view import build_club_details_view, build_create_club_view
+from manage_club_view import build_manage_club_view
 from discover_view import build_discover_view
 from map_view import build_map_view
 from profile_view import build_profile_view
@@ -45,11 +46,15 @@ notebook.add(settings_tab, text="Settings")
 app = {
     "notebook": notebook,
     "discover_tab": discover_tab,
+    "club_details_tab": club_details_tab,
+    "manage_club_tab": manage_club_tab,
+    "create_edit_club_tab": create_edit_club_tab,
 }
 
 
 # build secondary tabs
 build_club_details_view(club_details_tab, app)
+build_manage_club_view(manage_club_tab, app)
 build_create_club_view(create_edit_club_tab, app)
 
 # Build main tabs
