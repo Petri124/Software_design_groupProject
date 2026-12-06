@@ -1,7 +1,7 @@
-from models import CATEGORIES, CLUBS, Club
-
 import tkinter as tk
-from tkinter import ttk
+from tkinter import messagebox, ttk
+
+from models import CATEGORIES, CLUBS, Club
 
 root = tk.Tk()
 root.title("Carleton Clubs")
@@ -9,7 +9,7 @@ root.geometry("1000x600")
 root.columnconfigure(0, weight=1)
 root.rowconfigure(0, weight=1)
 
-#notebook and tabs
+# notebook and tabs
 notebook = ttk.Notebook(root, padding=10)
 notebook.grid(row=0, column=0, sticky="nsew")
 
@@ -19,7 +19,7 @@ notifications_tab = ttk.Frame(notebook, padding=15)
 profile_tab = ttk.Frame(notebook, padding=15)
 settings_tab = ttk.Frame(notebook, padding=15)
 
-#hidden notebook pages for club details
+# hidden notebook pages for club details
 club_details_tab = ttk.Frame(notebook, padding=15)
 manage_club_tab = ttk.Frame(notebook, padding=15)
 create_edit_club_tab = ttk.Frame(notebook, padding=15)
@@ -34,8 +34,8 @@ notebook.add(manage_club_tab, text="Manage Club", state="hidden")
 notebook.add(create_edit_club_tab, text="Create / Edit Club", state="hidden")
 
 
-#TAB 1
-#discover clubs
+# TAB 1
+# discover clubs
 discover_tab.columnconfigure(0, weight=1)
 discover_tab.rowconfigure(0, weight=1)
 
@@ -65,16 +65,16 @@ cards_container = ttk.Frame(discover_frame)
 cards_container.grid(row=3, column=0, columnspan=2, sticky="nsew")
 
 
+# TAB 2
+# map
 
-#TAB 2
-#map
+
+# TAB 3
+# notification
 
 
-#TAB 3
-#notification
-
-#TAB 4
-#profile
+# TAB 4
+# profile
 profile_tab.columnconfigure(0, weight=1)
 profile_tab.columnconfigure(1, weight=2)
 profile_tab.rowconfigure(0, weight=1)
@@ -82,73 +82,73 @@ profile_tab.rowconfigure(0, weight=1)
 profile_frame = ttk.Frame(profile_tab, padding=10)
 profile_frame.grid(row=0, column=0, sticky="nsew")
 
-#my clubs
+# my clubs
 my_clubs_frame = ttk.Frame(profile_tab, padding=10)
 my_clubs_frame.grid(row=0, column=1, sticky="nsew")
 my_clubs_frame.columnconfigure(0, weight=1)
 my_clubs_frame.rowconfigure(1, weight=1)
 
 
-#========profile==========
-profile_card = ttk.Frame(profile_frame, padding=15, borderwidth=5, relief='solid')
+# ========profile==========
+profile_card = ttk.Frame(profile_frame, padding=15, borderwidth=5, relief="solid")
 profile_card.grid(row=0, column=0, sticky="nw")
 
-Profile_title = ttk.Label(profile_card, text="Profile", padding = 20)
+Profile_title = ttk.Label(profile_card, text="Profile", padding=20)
 Profile_title.grid(row=0, column=0, sticky="new")
 
-Profile_picture = ttk.Frame(profile_card, width=100, height=100, borderwidth=5, relief='solid')
+Profile_picture = ttk.Frame(profile_card, width=100, height=100, borderwidth=5, relief="solid")
 Profile_picture.grid(row=1, column=0, sticky="ew")
 
 info_frame = ttk.Frame(profile_card, padding=15)
 info_frame.grid(row=2, column=0, sticky="nw")
 
-Profile_name = ttk.Label(info_frame, text="Name here", padding = 10)
+Profile_name = ttk.Label(info_frame, text="Name here", padding=10)
 Profile_name.grid(row=2, column=0, sticky="ew")
 edit_name_field = ttk.Entry(info_frame)
 edit_name_field.grid(row=2, column=0, sticky="ew")
 edit_name_field.grid_remove()
-edit_name_button = ttk.Button(info_frame,text="Edit")
+edit_name_button = ttk.Button(info_frame, text="Edit")
 edit_name_button.grid(row=2, column=1, sticky="ew")
 
-Profile_ID = ttk.Label(info_frame, text="student Id", padding = 10)
+Profile_ID = ttk.Label(info_frame, text="student Id", padding=10)
 Profile_ID.grid(row=3, column=0, sticky="ew")
 edit_ID_field = ttk.Entry(info_frame)
 edit_ID_field.grid(row=3, column=0, sticky="ew")
 edit_ID_field.grid_remove()
-edit_ID_button = ttk.Button(info_frame,text="Edit")
+edit_ID_button = ttk.Button(info_frame, text="Edit")
 edit_ID_button.grid(row=3, column=1, sticky="ew")
 
-Profile_bio = ttk.Label(info_frame, text="Bio here", padding = 10)
+Profile_bio = ttk.Label(info_frame, text="Bio here", padding=10)
 Profile_bio.grid(row=4, column=0, sticky="ew")
 edit_bio_field = ttk.Entry(info_frame)
 edit_bio_field.grid(row=4, column=0, sticky="ew")
 edit_bio_field.grid_remove()
-edit_bio_button = ttk.Button(info_frame,text="Edit")
+edit_bio_button = ttk.Button(info_frame, text="Edit")
 edit_bio_button.grid(row=4, column=1, sticky="ew")
 
 memberships_title = ttk.Label(info_frame, text="Memberships", padding=5)
 memberships_title.grid(row=5, column=0, sticky="ew")
 
-memberships = ttk.Treeview(profile_frame, columns=("name","host"), height=2, show="headings")
+memberships = ttk.Treeview(profile_frame, columns=("name", "host"), height=2, show="headings")
 memberships.heading("name", text="Name", anchor="w")
 memberships.heading("host", text="Host", anchor="w")
 memberships.column("name", width=100)
 memberships.column("host", width=100)
 memberships.grid(row=6, column=0)
 
-#========my clubs========
+# ========my clubs========
 clublist_title = ttk.Label(my_clubs_frame, text="My Clubs", padding=5)
 clublist_title.grid(row=0, column=0, sticky="ew")
 clublist = ttk.Treeview(my_clubs_frame)
 clublist.grid(row=1, column=0, sticky="nsew")
 
 
+# TAB 5
+# settings
 
-#TAB 5
-#settings
 
-#TAB 6
-#club details
+# TAB 6
+# club details
 club_details_tab.columnconfigure(0, weight=1)
 detail_title_lbl = ttk.Label(club_details_tab, text="")
 detail_title_lbl.grid(row=0, column=0, sticky="w")
@@ -158,11 +158,13 @@ detail_info_lbl.grid(row=1, column=0, sticky="w", pady=(4, 12))
 back_to_discover_button = ttk.Button(club_details_tab, text="← Back to Discover")
 back_to_discover_button.grid(row=2, column=0, sticky="w")
 
-#TAB 7
-#club manage view
 
-#TAB 8
-#create/edit club
+# TAB 7
+# club manage view
+
+
+# TAB 8
+# create/edit club
 create_edit_club_tab.columnconfigure(0, weight=1)
 
 ttk.Label(
@@ -209,8 +211,21 @@ cancel_club_button = ttk.Button(form_actions, text="Cancel")
 cancel_club_button.pack(side="left")
 
 
+# =========Functions===========
+SECONDARY_TABS = (club_details_tab, manage_club_tab, create_edit_club_tab)
 
-#=========Functions===========
+
+def hide_inactive_secondary_tabs():
+    current_tab = notebook.select()
+    for tab in SECONDARY_TABS:
+        if str(tab) != current_tab:
+            notebook.tab(tab, state="hidden")
+
+
+def on_tab_changed(event):
+    hide_inactive_secondary_tabs()
+
+
 def edit_item(item, item_entry, button_val):
     if button_val.cget("text") == "Edit":
         item.grid_remove()
@@ -364,7 +379,8 @@ for idx, cat in enumerate(CATEGORIES):
         row=0, column=idx, padx=(0, 6)
     )
 
-#========actions========
+# ========actions========
+notebook.bind("<<NotebookTabChanged>>", on_tab_changed)
 search_var.trace_add("write", on_search_change)
 create_club_button.config(command=open_create_club)
 save_club_button.config(command=save_new_club)
