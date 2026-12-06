@@ -1,4 +1,17 @@
 from dataclasses import dataclass, field
+import os
+
+
+ALLOWED_MEDIA_EXTENSIONS = {
+    ".png",
+    ".gif",
+    ".jpg",
+    ".jpeg",
+    ".mp4",
+    ".mov",
+    ".pdf",
+}
+MAX_MEDIA_SIZE_KB = 10240  # 10 MB
 
 
 @dataclass
@@ -7,6 +20,37 @@ class ClubMember:
     name: str
     pronouns: str = ""
     role: str = "Member"
+    join_date: str = "2026-09-01"
+
+
+@dataclass
+class ClubExecutive(ClubMember):
+    role: str = "Executive"
+
+
+@dataclass
+class Student:
+    student_number: int
+    name: str
+    verified: bool = False
+
+    def verify_id(self) -> bool:
+        self.verified = self.student_number > 0
+        return self.verified
+
+
+@dataclass
+class StudentProfile:
+    student_number: int
+    username: str
+    password: str
+    bio: str = ""
+
+    def change_password(self, new_password: str) -> bool:
+        if len(new_password) >= 4:
+            self.password = new_password
+            return True
+        return False
 
 
 @dataclass
@@ -17,6 +61,7 @@ class ClubPost:
     room: str = ""
     notify_members: bool = True
     attachment: str = ""
+    file_path: str = ""
 
 
 @dataclass
@@ -25,6 +70,8 @@ class MediaAsset:
     filename: str
     uploaded_label: str = "Uploaded just now"
     kind: str = "photo"
+    file_path: str = ""
+    size_kb: float = 0.0
 
 
 @dataclass
@@ -37,11 +84,53 @@ class Club:
     contact_link: str = ""
     photo_path: str = ""
     creator_id: str = ""
+    building_name: str = ""
+    room_number: str = ""
     members: int = 1
     joined: bool = False
     member_list: list[ClubMember] = field(default_factory=list)
     posts: list[ClubPost] = field(default_factory=list)
     assets: list[MediaAsset] = field(default_factory=list)
+
+    @property
+    def club_name(self) -> str:
+        return self.name
+
+    @club_name.setter
+    def club_name(self, value: str):
+        self.name = value
+
+    def change_room(self, building_name: str, room_number: str, room_label: str = ""):
+        self.building_name = building_name
+        self.room_number = room_number
+        if room_label:
+            self.room = room_label
+        else:
+            self.room = f"{building_name} {room_number}".strip()
+
+
+def validate_media_asset(file_path: str):
+    """Return (is_valid, message, size_kb, kind) for a selected file."""
+    if not file_path or not os.path.exists(file_path):
+        return False, "Selected file does not exist.", 0.0, "unknown"
+
+    ext = os.path.splitext(file_path)[1].lower()
+    if ext not in ALLOWED_MEDIA_EXTENSIONS:
+        allowed = ", ".join(sorted(ALLOWED_MEDIA_EXTENSIONS))
+        return False, f"Unsupported file format '{ext}'. Allowed: {allowed}", 0.0, "unknown"
+
+    size_kb = round(os.path.getsize(file_path) / 1024, 1)
+    if size_kb > MAX_MEDIA_SIZE_KB:
+        return False, f"File exceeds {MAX_MEDIA_SIZE_KB} KB (10 MB) limit.", size_kb, "unknown"
+
+    if ext in {".png", ".gif", ".jpg", ".jpeg"}:
+        kind = "photo"
+    elif ext in {".mp4", ".mov"}:
+        kind = "video"
+    else:
+        kind = "document"
+
+    return True, "Media asset is valid.", size_kb, kind
 
 
 CLUBS: list[Club] = [
