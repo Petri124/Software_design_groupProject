@@ -6,19 +6,13 @@ from models import Club,StudentProfile, Current_User, CLUBS
 def build_profile_view(parent, app):
 
     parent.columnconfigure(0, weight=1)
-    parent.columnconfigure(1, weight=2)
     parent.rowconfigure(0, weight=1)
 
     profile_frame = ttk.Frame(parent, padding=10)
-    profile_frame.grid(row=0, column=0, sticky="nsew")
-
-    my_clubs_frame = ttk.Frame(parent, padding=10)
-    my_clubs_frame.grid(row=0, column=1, sticky="nsew")
-    my_clubs_frame.columnconfigure(0, weight=1)
-    my_clubs_frame.rowconfigure(1, weight=1)
+    profile_frame.pack(fill="both", expand="yes")
 
     profile_card = ttk.Frame(profile_frame, padding=15, borderwidth=2, relief="groove")
-    profile_card.grid(row=0, column=0, sticky="nw")
+    profile_card.pack(fill="both", expand="yes")
 
     ttk.Label(profile_card, text="Profile", style="Title.TLabel", padding=10).grid(
         row=0, column=0, sticky="new"
@@ -63,11 +57,6 @@ def build_profile_view(parent, app):
     membership_tree.column("name", width=100)
     membership_tree.column("room", width=100)
     membership_tree.grid(row=6, column=0)
-
-
-    ttk.Label(my_clubs_frame, text="My Clubs", padding=5).grid(row=0, column=0, sticky="ew")
-    clublist = ttk.Treeview(my_clubs_frame)
-    clublist.grid(row=1, column=0, sticky="nsew")
 
     def edit_item(item, item_entry, button_val):
         if button_val.cget("text") == "Edit":

@@ -7,7 +7,6 @@ from discover_view import build_discover_view
 from map_view import build_map_view
 from profile_view import build_profile_view
 from settings_view import build_settings_view
-from models import StudentProfile
 
 
 
