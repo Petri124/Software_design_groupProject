@@ -94,7 +94,6 @@ def build_profile_view(parent, app):
 
     def show_memberships():
         membership_tree.delete(*membership_tree.get_children())
-        #Current_User.add_membership(CLUBS[1])
         for membership in Current_User.memberships:
             membership_tree.insert("", tk.END, values=(membership.name, membership.room))
             # print(f"Item:{Current_User.memberships[item].title}")
