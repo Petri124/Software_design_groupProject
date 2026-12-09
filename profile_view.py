@@ -1,8 +1,10 @@
 import tkinter as tk
 from tkinter import ttk
+from models import Club,StudentProfile, Current_User, CLUBS
 
 
 def build_profile_view(parent, app):
+
     parent.columnconfigure(0, weight=1)
     parent.columnconfigure(1, weight=2)
     parent.rowconfigure(0, weight=1)
@@ -28,7 +30,7 @@ def build_profile_view(parent, app):
     info_frame = ttk.Frame(profile_card, padding=10)
     info_frame.grid(row=2, column=0, sticky="nw")
 
-    profile_name = ttk.Label(info_frame, text="Name here", padding=6)
+    profile_name = ttk.Label(info_frame, text=Current_User.username, padding=6)
     profile_name.grid(row=2, column=0, sticky="ew")
     edit_name_field = ttk.Entry(info_frame)
     edit_name_field.grid(row=2, column=0, sticky="ew")
@@ -36,7 +38,7 @@ def build_profile_view(parent, app):
     edit_name_button = ttk.Button(info_frame, text="Edit")
     edit_name_button.grid(row=2, column=1, sticky="ew")
 
-    profile_id = ttk.Label(info_frame, text="student Id", padding=6)
+    profile_id = ttk.Label(info_frame, text=Current_User.student_number, padding=6)
     profile_id.grid(row=3, column=0, sticky="ew")
     edit_id_field = ttk.Entry(info_frame)
     edit_id_field.grid(row=3, column=0, sticky="ew")
@@ -44,7 +46,7 @@ def build_profile_view(parent, app):
     edit_id_button = ttk.Button(info_frame, text="Edit")
     edit_id_button.grid(row=3, column=1, sticky="ew")
 
-    profile_bio = ttk.Label(info_frame, text="Bio here", padding=6)
+    profile_bio = ttk.Label(info_frame, text= Current_User.bio, padding=6)
     profile_bio.grid(row=4, column=0, sticky="ew")
     edit_bio_field = ttk.Entry(info_frame)
     edit_bio_field.grid(row=4, column=0, sticky="ew")
@@ -53,13 +55,15 @@ def build_profile_view(parent, app):
     edit_bio_button.grid(row=4, column=1, sticky="ew")
 
     ttk.Label(info_frame, text="Memberships", padding=5).grid(row=5, column=0, sticky="ew")
+    membership_button = ttk.Button(info_frame, text="Refresh")
+    membership_button.grid(row=5, column=1)
+    membership_tree = ttk.Treeview(info_frame, columns=("name", "room"), height=2, show="headings")
+    membership_tree.heading("name", text="Name", anchor="w")
+    membership_tree.heading("room", text="Room", anchor="w")
+    membership_tree.column("name", width=100)
+    membership_tree.column("room", width=100)
+    membership_tree.grid(row=6, column=0)
 
-    memberships = ttk.Treeview(profile_frame, columns=("name", "host"), height=2, show="headings")
-    memberships.heading("name", text="Name", anchor="w")
-    memberships.heading("host", text="Host", anchor="w")
-    memberships.column("name", width=100)
-    memberships.column("host", width=100)
-    memberships.grid(row=6, column=0)
 
     ttk.Label(my_clubs_frame, text="My Clubs", padding=5).grid(row=0, column=0, sticky="ew")
     clublist = ttk.Treeview(my_clubs_frame)
@@ -75,6 +79,7 @@ def build_profile_view(parent, app):
         else:
             item.config(text=item_entry.get())
             item.grid()
+            Current_User.item = item_entry
             item_entry.grid_remove()
             button_val.config(text="Edit")
 
@@ -87,11 +92,20 @@ def build_profile_view(parent, app):
     def handle_edit_bio():
         edit_item(profile_bio, edit_bio_field, edit_bio_button)
 
+    def show_memberships():
+        membership_tree.delete(*membership_tree.get_children())
+        #Current_User.add_membership(CLUBS[1])
+        for membership in Current_User.memberships:
+            membership_tree.insert("", tk.END, values=(membership.name, membership.room))
+            # print(f"Item:{Current_User.memberships[item].title}")
+
     def get_student_id():
         return profile_id.cget("text")
+
+
 
     edit_name_button.config(command=handle_edit_name)
     edit_id_button.config(command=handle_edit_id)
     edit_bio_button.config(command=handle_edit_bio)
-
+    membership_button.config(command=show_memberships)
     app["get_student_id"] = get_student_id

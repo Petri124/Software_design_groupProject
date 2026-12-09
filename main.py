@@ -6,8 +6,11 @@ from manage_club_view import build_manage_club_view
 from discover_view import build_discover_view
 from map_view import build_map_view
 from profile_view import build_profile_view
-from theme import apply_theme
+from models import StudentProfile
 
+
+
+from theme import apply_theme
 root = tk.Tk()
 root.title("Carleton Clubs")
 root.geometry("1000x600")

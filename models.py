@@ -39,19 +39,6 @@ class Student:
         return self.verified
 
 
-@dataclass
-class StudentProfile:
-    student_number: int
-    username: str
-    password: str
-    bio: str = ""
-
-    def change_password(self, new_password: str) -> bool:
-        if len(new_password) >= 4:
-            self.password = new_password
-            return True
-        return False
-
 
 @dataclass
 class ClubPost:
@@ -107,6 +94,21 @@ class Club:
             self.room = room_label
         else:
             self.room = f"{building_name} {room_number}".strip()
+@dataclass
+class StudentProfile:
+    student_number: int
+    username: str
+    password: str
+    memberships: list[Club]
+    bio: str = ""
+    def add_membership(self, clubID):
+        self.memberships.append(clubID)
+
+    def change_password(self, new_password: str) -> bool:
+        if len(new_password) >= 4:
+            self.password = new_password
+            return True
+        return False
 
 
 def validate_media_asset(file_path: str):
@@ -143,3 +145,6 @@ CLUBS: list[Club] = [
 ]
 
 CATEGORIES = ["All", "Academic", "Arts", "Culture", "Games", "Sports"]
+
+#current user
+Current_User = StudentProfile(101010, "John doe", "sfnskjfsk",[],"hi im john")

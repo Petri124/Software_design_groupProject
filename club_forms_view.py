@@ -1,7 +1,9 @@
 import os
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
-from models import CATEGORIES, CLUBS, Club, MediaAsset, validate_media_asset
+from models import CATEGORIES, CLUBS, Club, MediaAsset, validate_media_asset, StudentProfile, Current_User
+
+
 
 
 def build_create_club_view(parent, app):
@@ -491,14 +493,17 @@ def build_club_details_view(parent, app):
             return
         club.joined = not club.joined
         if club.joined:
+            Current_User.add_membership(club)
             club.members += 1
         else:
+
             club.members = max(0, club.members - 1)
         join_button.config(text="Leave Club" if club.joined else "Join Club")
         member_status = "You are a member" if club.joined else "Not a member"
         meta_label.config(
             text=f"{club.category} · {club.room} · {club.members} members · {member_status}"
         )
+
         refresh_discover = app.get("refresh_discover")
         if callable(refresh_discover):
             refresh_discover()
@@ -512,9 +517,11 @@ def build_club_details_view(parent, app):
     join_button = ttk.Button(top_bar, text="Join Club", command=handle_join_toggle)
     join_button.grid(row=0, column=3)
 
+
     def open_club_details(club, join=False):
         if join and not club.joined:
             club.joined = True
+            Current_User.add_membership(club)
             club.members += 1
             refresh_discover = app.get("refresh_discover")
             if callable(refresh_discover):

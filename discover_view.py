@@ -53,6 +53,7 @@ def build_discover_view(parent, app):
 
     def make_club_command(target_club, join):
         def on_click():
+
             app["open_club_details"](target_club, join=join)
 
         return on_click
