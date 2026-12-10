@@ -134,7 +134,7 @@ def validate_media_asset(file_path: str):
     else:
         kind = "document"
 
-    return True, "Media asset is valid.", size_kb, kind``
+    return True, "Media asset is valid.", size_kb, kind
 
 
 CLUBS: list[Club] = [
@@ -150,3 +150,4 @@ CATEGORIES = ["All", "Academic", "Arts", "Culture", "Games", "Sports"]
 
 #current user
 Current_User = StudentProfile(101010, "John doe", "sfnskjfsk",[],"hi im john")
+
