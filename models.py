@@ -113,12 +113,14 @@ class StudentProfile:
 
 def validate_media_asset(file_path: str):
     """Return (is_valid, message, size_kb, kind) for a selected file."""
+    # reject invalid paths (empty or file does not exist on disk)
     if not file_path or not os.path.exists(file_path):
         return False, "Selected file does not exist.", 0.0, "unknown"
 
+    # get the file path and change to lowercase to check if its a valid file type
     ext = os.path.splitext(file_path)[1].lower()
     if ext not in ALLOWED_MEDIA_EXTENSIONS:
-        allowed = ", ".join(sorted(ALLOWED_MEDIA_EXTENSIONS))
+        allowed = ", ".join(sorted(ALLOWED_MEDIA_EXTENSIONS)) #list allowed files alphabetically
         return False, f"Unsupported file format '{ext}'. Allowed: {allowed}", 0.0, "unknown"
 
     size_kb = round(os.path.getsize(file_path) / 1024, 1)
@@ -132,7 +134,7 @@ def validate_media_asset(file_path: str):
     else:
         kind = "document"
 
-    return True, "Media asset is valid.", size_kb, kind
+    return True, "Media asset is valid.", size_kb, kind``
 
 
 CLUBS: list[Club] = [
