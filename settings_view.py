@@ -65,7 +65,7 @@ def build_settings_view(parent, app):
     #======change password=========
     curr_pass_label= ttk.Label(password_change_frame, text="Current password")
     curr_pass_label.grid(row=0, column=0, sticky="nw")
-    curr_pass = tk.Entry(password_change_frame, width=30, state="readonly", textvariable= Current_User.password)
+    curr_pass = ttk.Entry(password_change_frame, width=30)
     curr_pass.grid(row=1,column=0,padx=20, pady=10)
 
 
@@ -74,27 +74,52 @@ def build_settings_view(parent, app):
     new_pass = ttk.Entry(password_change_frame, width=30)
     new_pass.grid(row=3, column=0, padx=20, pady=10)
 
-    confnew_pass_label = ttk.Label(password_change_frame, text="New password")
+    confnew_pass_label = ttk.Label(password_change_frame, text="Confirm password")
     confnew_pass_label.grid(row=4, column=0, sticky="nw")
     confnew_pass = ttk.Entry(password_change_frame, width=30)
     confnew_pass.grid(row=5, column=0, padx=20, pady=10)
 
+    status = tk.Label(password_change_frame, text="Status")
+    status.grid(row=6, column=0, padx=20, pady=10, sticky="nw")
+    status.grid_remove()
+
     update_button = tk.Button(password_change_frame, text="Update password")
-    update_button.grid(row=6, column=0, padx=20, pady=10, sticky="nw")
+    update_button.grid(row=7, column=0, padx=20, pady=10, sticky="nw")
     forgot_pass = tk.Button(password_change_frame, text="Forgot password")
-    forgot_pass.grid(row=7, column=0, padx=20, pady=10, sticky="nw")
+    forgot_pass.grid(row=8, column=0, padx=20, pady=10, sticky="nw")
     log_out = tk.Button(password_change_frame, text="Log out")
-    log_out.grid(row=8, column=0, padx=20, pady=10, sticky="nw")
+    log_out.grid(row=9, column=0, padx=20, pady=10, sticky="nw")
 
     # =======Functions========
+    def toggle_forgot_pass():
+        messagebox.showinfo(
+            "password hint",
+            f"hint: {Current_User.pass_hint}"
+        )
+
     def toggle_change_pass():
         new_password = new_pass.get()
-        if new_password == confnew_pass.get():
-            Current_User.change_password(new_password)
-        else:
+        current_password = curr_pass.get()
+        if current_password != Current_User.password:
             messagebox.showerror(
-                "error",
-                "Password did not match")
+                "Error",
+                "password incorrect, please enter correct password before attempting to change it"
+            )
+        else:
+            if new_password == confnew_pass.get():
+                Current_User.change_password(new_password)
+                curr_pass.delete(0, "end")
+                new_pass.delete(0, "end")
+                confnew_pass.delete(0, "end")
+                status.config(text="Password changed")
+                status.grid()
+                parent.after(3000, status.grid_remove)
+            else:
+                messagebox.showerror(
+                    "Error",
+                    "Password did not match"
+                )
+
     def toggle_save_changes():
         Current_theme.font = font_change.get()
         if textSize_change.get() == "Large":
@@ -114,8 +139,7 @@ def build_settings_view(parent, app):
         Current_theme.timezone = timezone_change.get()
 
         Current_theme.apply()
-        
-        
 
+    forgot_pass.config(command=toggle_forgot_pass)
     update_button.config(command=toggle_change_pass)
     save_changes.config(command=toggle_save_changes)

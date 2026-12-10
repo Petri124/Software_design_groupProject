@@ -69,7 +69,6 @@ build_settings_view(settings_tab, app)
 
 SECONDARY_TABS = (club_details_tab, manage_club_tab, create_edit_club_tab)
 
-
 def on_tab_changed(event):
     current_tab = notebook.select()
     for tab in SECONDARY_TABS:

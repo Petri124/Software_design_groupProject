@@ -1,6 +1,8 @@
 from dataclasses import dataclass, field
+from tkinter import messagebox
 import os
 
+from pyexpat.errors import messages
 
 ALLOWED_MEDIA_EXTENSIONS = {
     ".png",
@@ -99,6 +101,7 @@ class StudentProfile:
     student_number: int
     username: str
     password: str
+    pass_hint: str
     memberships: list[Club]
     bio: str = ""
     def add_membership(self, clubID):
@@ -108,6 +111,11 @@ class StudentProfile:
         if len(new_password) >= 4:
             self.password = new_password
             return True
+        else:
+            messagebox.showerror(
+                "Error",
+                "password must be longer than 4 characters.",
+            )
         return False
 
 
@@ -147,4 +155,4 @@ CLUBS: list[Club] = [
 CATEGORIES = ["All", "Academic", "Arts", "Culture", "Games", "Sports"]
 
 #current user
-Current_User = StudentProfile(101010, "John doe", "sfnskjfsk",[],"hi im john")
+Current_User = StudentProfile(101010, "John doe", "snake","favorite_animal",[],"hi im john")
