@@ -15,6 +15,7 @@ def build_create_club_view(parent, app):
     title_label = ttk.Label(form_frame, text="Create a New Club", style="Title.TLabel")
     title_label.grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 10))
 
+    # basic club fields
     ttk.Label(form_frame, text="Club Name *").grid(row=1, column=0, sticky="w", pady=4)
     name_var = tk.StringVar()
     ttk.Entry(form_frame, textvariable=name_var).grid(row=1, column=1, sticky="ew", pady=4)
@@ -36,6 +37,7 @@ def build_create_club_view(parent, app):
     description_text = tk.Text(form_frame, height=4, width=40)
     description_text.grid(row=5, column=1, sticky="ew", pady=4)
 
+    # draft media assets
     ttk.Label(form_frame, text="Media Assets").grid(row=6, column=0, sticky="nw", pady=(8, 4))
     media_section = ttk.Frame(form_frame)
     media_section.grid(row=6, column=1, sticky="ew", pady=(8, 4))
@@ -54,6 +56,7 @@ def build_create_club_view(parent, app):
     }
 
     def render_draft_assets():
+        # refresh listbox with currently staged media assets
         media_listbox.delete(0, tk.END)
         for asset in state["draft_assets"]:
             size_note = f" ({asset.size_kb} KB)" if asset.size_kb > 0 else ""
@@ -61,6 +64,7 @@ def build_create_club_view(parent, app):
             media_listbox.insert(tk.END, entry_text)
 
     def handle_attach_media():
+        # pick a file, validate it, and add it to draft_assets
         file_path = filedialog.askopenfilename(
             title="Select Club Media Asset",
             filetypes=[
@@ -92,6 +96,7 @@ def build_create_club_view(parent, app):
         render_draft_assets()
 
     def handle_remove_media():
+        # remove selected draft asset after user confirmation
         selection = media_listbox.curselection()
         if not selection:
             messagebox.showwarning("No Asset Selected", "Select a media item to remove.")
@@ -116,6 +121,7 @@ def build_create_club_view(parent, app):
     button_row.grid(row=7, column=0, columnspan=2, sticky="e", pady=(12, 0))
 
     def handle_cancel():
+        # confirm discarding changes before returning to Discover
         if state["editing_club"] is None:
             prompt_title = "Cancel Create Club"
             prompt_body = "Discard this new club and return to Discover?"
@@ -133,6 +139,7 @@ def build_create_club_view(parent, app):
             notebook.select(discover_tab)
 
     def handle_save_club():
+        # validate required fields and create or update the club in CLUBS
         club_name = name_var.get().strip()
         category = category_var.get().strip()
         room = room_var.get().strip()
@@ -149,11 +156,6 @@ def build_create_club_view(parent, app):
             messagebox.showwarning("Missing Information", "Please enter a room or location.")
             return
 
-        first_photo = ""
-        for asset in state["draft_assets"]:
-            if asset.kind == "photo" and asset.file_path:
-                first_photo = asset.file_path
-                break
 
         editing_club = state["editing_club"]
         if editing_club is None:
@@ -166,7 +168,6 @@ def build_create_club_view(parent, app):
                 room=room,
                 description=description,
                 contact_link=contact,
-                photo_path=first_photo,
                 assets=list(state["draft_assets"]),
             )
             CLUBS.append(new_club)
@@ -178,10 +179,9 @@ def build_create_club_view(parent, app):
             editing_club.description = description
             editing_club.contact_link = contact
             editing_club.assets = list(state["draft_assets"])
-            if first_photo:
-                editing_club.photo_path = first_photo
             target_club = editing_club
 
+        # refresh other views and open the saved club's details page
         refresh_discover = app.get("refresh_discover")
         if callable(refresh_discover):
             refresh_discover()
@@ -200,6 +200,7 @@ def build_create_club_view(parent, app):
     ttk.Button(button_row, text="Save Club", command=handle_save_club).pack(side="left")
 
     def open_create_club(club_to_edit=None):
+        # reset or prefill form fields for creating a new club or editing an existing one
         state["editing_club"] = club_to_edit
         if club_to_edit is None:
             title_label.config(text="Create a New Club")
@@ -220,7 +221,8 @@ def build_create_club_view(parent, app):
             state["draft_assets"] = list(club_to_edit.assets)
 
         render_draft_assets()
-
+        
+        # enable and switch to the create/edit club tab
         notebook = app.get("notebook")
         create_tab = app.get("create_edit_club_tab")
         if notebook is not None and create_tab is not None:

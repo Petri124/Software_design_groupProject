@@ -77,6 +77,7 @@ def build_manage_club_view(parent, app):
     assets_list_frame.grid(row=1, column=0, sticky="nsew")
     assets_list_frame.columnconfigure(0, weight=1)
 
+    # local state for the active club, staged post attachment, and asset ID counter
     state = {
         "club": None,
         "draft_attachment": None,
@@ -84,6 +85,7 @@ def build_manage_club_view(parent, app):
     }
 
     def render_members():
+        #c lear memebr list
         for child in members_list_frame.winfo_children():
             child.destroy()
 
@@ -91,6 +93,7 @@ def build_manage_club_view(parent, app):
         if club is None:
             return
 
+        # fill in default examples if there are no user memebers joined
         if not club.member_list:
             club.member_list = [
                 ClubMember("m1", "Jane Smith", "", [], "She/her", "Member"),
@@ -99,6 +102,7 @@ def build_manage_club_view(parent, app):
             ]
 
         def make_remove_member_command(member_obj):
+            #confirm choice to remove a memeber
             def on_remove():
                 confirmed = messagebox.askyesno("Confirm Remove", f"Remove {member_obj.name} from {club.name}?")
                 if not confirmed:
@@ -110,6 +114,7 @@ def build_manage_club_view(parent, app):
 
             return on_remove
 
+        #display memebrs list
         for idx, member in enumerate(club.member_list):
             row_frame = ttk.Frame(members_list_frame)
             row_frame.grid(row=idx, column=0, sticky="ew", pady=3)
@@ -129,6 +134,7 @@ def build_manage_club_view(parent, app):
             return
 
         def make_edit_asset_command(asset_obj):
+            #replace media asset is replacement file is valid
             def on_edit():
                 new_name = filedialog.askopenfilename(
                     title="Replace Media Asset",
@@ -155,6 +161,7 @@ def build_manage_club_view(parent, app):
             return on_edit
 
         def make_delete_asset_command(asset_obj):
+            # remove a media asset from the club after confirmation
             def on_delete():
                 confirmed = messagebox.askyesno("Confirm Delete", f"Remove '{asset_obj.filename}' from {club.name}?")
                 if not confirmed:
@@ -176,6 +183,7 @@ def build_manage_club_view(parent, app):
             ttk.Button(row_frame, text="Delete", command=make_delete_asset_command(asset)).grid(row=0, column=2, rowspan=2, sticky="e")
 
     def handle_attach_post_media():
+        # stage a validated photo or video for the draft update/event post
         file_path = filedialog.askopenfilename(
             title="Attach Photo or Video to Update/Event",
             filetypes=[
@@ -206,6 +214,7 @@ def build_manage_club_view(parent, app):
         attachment_label.config(text=f"Attached: {asset.filename} ({asset.kind})")
 
     def handle_upload_asset():
+        # upload and validate a media or document asset directly to the club
         club = state["club"]
         if club is None:
             return
@@ -239,6 +248,7 @@ def build_manage_club_view(parent, app):
         render_assets()
 
     def handle_publish():
+        # validate inputs, add the new post to the front, attach media, notify memebrs
         club = state["club"]
         if club is None:
             return
@@ -266,6 +276,7 @@ def build_manage_club_view(parent, app):
         )
         club.posts.insert(0, new_post)
 
+        # save the staged attacthment into club asset and reset draft state
         if attached is not None:
             club.assets.append(attached)
             if attached.kind == "photo" and attached.file_path and not club.photo_path:
@@ -285,12 +296,14 @@ def build_manage_club_view(parent, app):
         messagebox.showinfo("Update Published", notice)
 
     def handle_edit_club_details():
+        # open the create/edit club view preloaded with the active club
         club = state["club"]
         open_create = app.get("open_create_club")
         if club is not None and callable(open_create):
             open_create(club)
 
     def handle_back_to_club():
+        # return to the club details tab for the active club
         club = state["club"]
         open_details = app.get("open_club_details")
         if club is not None and callable(open_details):
@@ -305,6 +318,7 @@ def build_manage_club_view(parent, app):
     ttk.Button(top_actions, text="Back to club", command=handle_back_to_club).pack(side="left")
 
     def open_manage_club(club):
+        # load the selected club into the manage form and open its tab
         state["club"] = club
         state["draft_attachment"] = None
         title_label.config(text=f"Manage {club.name}")
@@ -324,4 +338,3 @@ def build_manage_club_view(parent, app):
             notebook.select(manage_tab)
 
     app["open_manage_club"] = open_manage_club
-    
