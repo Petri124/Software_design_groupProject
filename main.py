@@ -6,9 +6,9 @@ from create_club_view import build_create_club_view
 from manage_club_view import build_manage_club_view
 from discover_view import build_discover_view
 from map_view import build_map_view
+from notification_view import build_notifications_view
 from profile_view import build_profile_view
 from settings_view import build_settings_view
-from models import StudentProfile
 
 
 
@@ -46,6 +46,7 @@ notebook.add(create_edit_club_tab, text="Create / Edit Club", state="hidden")
 notebook.add(map_tab, text="Map")
 notebook.add(notifications_tab, text="Notifications")
 notebook.add(profile_tab, text="Profile + My Clubs")
+notebook.add(notifications_tab, text="Notifications")
 notebook.add(settings_tab, text="Settings")
 
 
@@ -56,6 +57,7 @@ app = {
     "club_details_tab": club_details_tab,
     "manage_club_tab": manage_club_tab,
     "create_edit_club_tab": create_edit_club_tab,
+    "notifications_tab": notifications_tab,
     "settings_tab": settings_tab
 }
 
@@ -69,6 +71,7 @@ build_create_club_view(create_edit_club_tab, app)
 build_discover_view(discover_tab, app)
 build_map_view(map_tab, app)
 build_profile_view(profile_tab, app)
+build_notifications_view(notifications_tab, app)
 build_settings_view(settings_tab, app)
 
 
