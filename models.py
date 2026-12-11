@@ -36,7 +36,6 @@ class ClubPost:
     details: str
     date_time: str = ""
     room: str = ""
-    notify_members: bool = True
     attachment: str = ""
     file_path: str = ""
 
@@ -113,6 +112,9 @@ class Club:
         for member in self.member_list:
             member.receive_notif(clubpost)
 
+    def remove_member_by_name(self, username: str):
+        self.member_list = [m for m in self.member_list if m.name != username]
+
 
 @dataclass
 class StudentProfile:
@@ -125,6 +127,9 @@ class StudentProfile:
 
     def add_membership(self, membershipID):
         self.memberships.append(membershipID)
+        
+    def remove_membership_by_club(self, club_name: str):
+        self.memberships = [m for m in self.memberships if m.club_name != club_name]
 
     #def get_notifs(self):
     #    self.notifications.clear()
@@ -145,7 +150,7 @@ class StudentProfile:
 
 
 def validate_media_asset(file_path: str):
-    """Return (is_valid, message, size_kb, kind) for a selected file."""
+    # Returns (is_valid, message, size_kb, kind) for a selected file.
     # reject invalid paths (empty or file does not exist on disk)
     if not file_path or not os.path.exists(file_path):
         return False, "Selected file does not exist.", 0.0, "unknown"
@@ -167,6 +172,7 @@ def validate_media_asset(file_path: str):
     else:
         kind = "document"
 
+    return True, "Media asset is valid.", size_kb, kind
     return True, "Media asset is valid.", size_kb, kind
 
 
