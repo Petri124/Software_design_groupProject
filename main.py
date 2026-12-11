@@ -1,7 +1,8 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from club_forms_view import build_club_details_view, build_create_club_view
+from club_details_view import build_club_details_view
+from create_club_view import build_create_club_view
 from manage_club_view import build_manage_club_view
 from discover_view import build_discover_view
 from map_view import build_map_view

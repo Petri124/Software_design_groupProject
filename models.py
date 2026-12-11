@@ -46,7 +46,6 @@ class ClubPost:
     details: str
     date_time: str = ""
     room: str = ""
-    notify_members: bool = True
     attachment: str = ""
     file_path: str = ""
 
@@ -94,6 +93,15 @@ class Club:
             self.room = room_label
         else:
             self.room = f"{building_name} {room_number}".strip()
+
+    def notify_members(self, clubpost: ClubPost):
+        for member in self.member_list:
+            member.receive_notif(clubpost)
+
+    def remove_member_by_name(self, username: str):
+        self.member_list = [m for m in self.member_list if m.name != username]
+
+
 @dataclass
 class StudentProfile:
     student_number: int
@@ -101,8 +109,18 @@ class StudentProfile:
     password: str
     memberships: list[Club]
     bio: str = ""
-    def add_membership(self, clubID):
-        self.memberships.append(clubID)
+
+    def add_membership(self, membershipID):
+        self.memberships.append(membershipID)
+        
+    def remove_membership_by_club(self, club_name: str):
+        self.memberships = [m for m in self.memberships if m.club_name != club_name]
+
+    #def get_notifs(self):
+    #    self.notifications.clear()
+    #    for club in self.memberships:
+    #        for post in club.posts:
+    #            self.notifications.insert(0, post)
 
     def change_password(self, new_password: str) -> bool:
         if len(new_password) >= 4:
@@ -112,7 +130,7 @@ class StudentProfile:
 
 
 def validate_media_asset(file_path: str):
-    """Return (is_valid, message, size_kb, kind) for a selected file."""
+    # Returns (is_valid, message, size_kb, kind) for a selected file.
     # reject invalid paths (empty or file does not exist on disk)
     if not file_path or not os.path.exists(file_path):
         return False, "Selected file does not exist.", 0.0, "unknown"
@@ -134,7 +152,7 @@ def validate_media_asset(file_path: str):
     else:
         kind = "document"
 
-    return True, "Media asset is valid.", size_kb, kind``
+    return True, "Media asset is valid.", size_kb, kind
 
 
 CLUBS: list[Club] = [

@@ -23,7 +23,7 @@ def build_manage_club_view(parent, app):
     subtitle_label = ttk.Label(manage_frame, text="Visible to club leaders only.")
     subtitle_label.grid(row=1, column=0, columnspan=2, sticky="w", pady=(2, 10))
 
-    # Left column: Post an update or event
+    # left column: club leader post an update/event
     post_box = ttk.LabelFrame(manage_frame, text="Post an update or event", padding=12)
     post_box.grid(row=2, column=0, sticky="nsew", padx=(0, 10))
     post_box.columnconfigure(0, weight=1)
@@ -31,9 +31,7 @@ def build_manage_club_view(parent, app):
 
     ttk.Label(post_box, text="Title").grid(row=0, column=0, columnspan=2, sticky="w")
     title_var = tk.StringVar()
-    ttk.Entry(post_box, textvariable=title_var).grid(
-        row=1, column=0, columnspan=2, sticky="ew", pady=(2, 8)
-    )
+    ttk.Entry(post_box, textvariable=title_var).grid(row=1, column=0, columnspan=2, sticky="ew", pady=(2, 8))
 
     ttk.Label(post_box, text="Details").grid(row=2, column=0, columnspan=2, sticky="w")
     details_text = tk.Text(post_box, height=4, width=36)
@@ -43,27 +41,18 @@ def build_manage_club_view(parent, app):
     ttk.Label(post_box, text="Room").grid(row=4, column=1, sticky="w", padx=(8, 0))
 
     datetime_var = tk.StringVar()
-    ttk.Entry(post_box, textvariable=datetime_var).grid(
-        row=5, column=0, sticky="ew", pady=(2, 8)
-    )
+    ttk.Entry(post_box, textvariable=datetime_var).grid(row=5, column=0, sticky="ew", pady=(2, 8))
 
     room_var = tk.StringVar()
-    ttk.Entry(post_box, textvariable=room_var).grid(
-        row=5, column=1, sticky="ew", padx=(8, 0), pady=(2, 8)
-    )
-
-    notify_var = tk.BooleanVar(value=True)
-    ttk.Checkbutton(
-        post_box, text="Notify all club members", variable=notify_var
-    ).grid(row=6, column=0, columnspan=2, sticky="w", pady=(0, 10))
+    ttk.Entry(post_box, textvariable=room_var).grid(row=5, column=1, sticky="ew", padx=(8, 0), pady=(2, 8))
 
     attachment_label = ttk.Label(post_box, text="No media attached")
-    attachment_label.grid(row=7, column=0, columnspan=2, sticky="w", pady=(0, 6))
+    attachment_label.grid(row=6, column=0, columnspan=2, sticky="w", pady=(0, 6))
 
     post_btn_row = ttk.Frame(post_box)
-    post_btn_row.grid(row=8, column=0, columnspan=2, sticky="w")
+    post_btn_row.grid(row=7, column=0, columnspan=2, sticky="w")
 
-    # Right column: Members + Photos, videos and map
+    # right column: members and media
     right_col = ttk.Frame(manage_frame)
     right_col.grid(row=2, column=1, sticky="nsew")
     right_col.columnconfigure(0, weight=1)
@@ -82,9 +71,7 @@ def build_manage_club_view(parent, app):
     media_box.grid(row=1, column=0, sticky="nsew")
     media_box.columnconfigure(0, weight=1)
 
-    ttk.Label(
-        media_box, text="Maximum size: photo 10 MB, video 100 MB"
-    ).grid(row=0, column=0, sticky="w", pady=(0, 6))
+    ttk.Label(media_box, text="Maximum size: photo 10 MB, video 100 MB").grid(row=0, column=0, sticky="w", pady=(0, 6))
 
     assets_list_frame = ttk.Frame(media_box)
     assets_list_frame.grid(row=1, column=0, sticky="nsew")
@@ -106,6 +93,9 @@ def build_manage_club_view(parent, app):
 
         if not club.member_list:
             club.member_list = [
+                ClubMember("m1", "Jane Smith", "", [], "She/her", "Member"),
+                ClubMember("m2", "John Smith", "", [], "He/him", "Member"),
+                ClubMember("m3", "Alex Chen", "", [], "They/them", "Member"),
                 ClubMember("m1", "Jane Smith", "She/her", "Member"),
                 ClubMember("m2", "John Smith", "He/him", "Member"),
                 ClubMember("m3", "Alex Chen", "They/them", "Member"),
@@ -113,6 +103,9 @@ def build_manage_club_view(parent, app):
 
         def make_remove_member_command(member_obj):
             def on_remove():
+                confirmed = messagebox.askyesno("Confirm Remove", f"Remove {member_obj.name} from {club.name}?")
+                if not confirmed:
+                    return
                 if member_obj in club.member_list:
                     club.member_list.remove(member_obj)
                     club.members = max(0, club.members - 1)
@@ -125,14 +118,10 @@ def build_manage_club_view(parent, app):
             row_frame.grid(row=idx, column=0, sticky="ew", pady=3)
             row_frame.columnconfigure(0, weight=1)
 
-            ttk.Label(row_frame, text=member.name, style="CardTitle.TLabel").grid(
-                row=0, column=0, sticky="w"
-            )
+            ttk.Label(row_frame, text=member.name, style="CardTitle.TLabel").grid(row=0, column=0, sticky="w")
             sub = f"{member.pronouns} · {member.role}" if member.pronouns else member.role
             ttk.Label(row_frame, text=sub).grid(row=1, column=0, sticky="w")
-            ttk.Button(
-                row_frame, text="Remove", command=make_remove_member_command(member)
-            ).grid(row=0, column=1, rowspan=2, sticky="e")
+            ttk.Button(row_frame, text="Remove", command=make_remove_member_command(member)).grid(row=0, column=1, rowspan=2, sticky="e")
 
     def render_assets():
         for child in assets_list_frame.winfo_children():
@@ -152,8 +141,8 @@ def build_manage_club_view(parent, app):
                     ],
                 )
                 if not new_name:
-                    return
-                ok, msg, size_kb, kind = validate_media_asset(new_name)
+                    return 
+                    ok, msg, size_kb, kind = validate_media_asset(new_name)
                 if not ok:
                     messagebox.showwarning("Invalid Media Asset", msg)
                     return
@@ -168,6 +157,9 @@ def build_manage_club_view(parent, app):
 
         def make_delete_asset_command(asset_obj):
             def on_delete():
+                confirmed = messagebox.askyesno("Confirm Delete", f"Remove '{asset_obj.filename}' from {club.name}?")
+                if not confirmed:
+                    return
                 if asset_obj in club.assets:
                     club.assets.remove(asset_obj)
                     render_assets()
@@ -179,18 +171,10 @@ def build_manage_club_view(parent, app):
             row_frame.grid(row=idx, column=0, sticky="ew", pady=3)
             row_frame.columnconfigure(0, weight=1)
 
-            ttk.Label(row_frame, text=asset.filename, style="CardTitle.TLabel").grid(
-                row=0, column=0, sticky="w"
-            )
-            ttk.Label(row_frame, text=asset.uploaded_label).grid(
-                row=1, column=0, sticky="w"
-            )
-            ttk.Button(
-                row_frame, text="Edit", command=make_edit_asset_command(asset)
-            ).grid(row=0, column=1, rowspan=2, sticky="e", padx=(0, 4))
-            ttk.Button(
-                row_frame, text="Delete", command=make_delete_asset_command(asset)
-            ).grid(row=0, column=2, rowspan=2, sticky="e")
+            ttk.Label(row_frame, text=asset.filename, style="CardTitle.TLabel").grid(row=0, column=0, sticky="w")
+            ttk.Label(row_frame, text=asset.uploaded_label).grid(row=1, column=0, sticky="w")
+            ttk.Button(row_frame, text="Edit", command=make_edit_asset_command(asset)).grid(row=0, column=1, rowspan=2, sticky="e", padx=(0, 4))
+            ttk.Button(row_frame, text="Delete", command=make_delete_asset_command(asset)).grid(row=0, column=2, rowspan=2, sticky="e")
 
     def handle_attach_post_media():
         file_path = filedialog.askopenfilename(
@@ -264,12 +248,9 @@ def build_manage_club_view(parent, app):
         post_details = details_text.get("1.0", tk.END).strip()
         post_dt = datetime_var.get().strip()
         post_room = room_var.get().strip() or club.room
-        should_notify = bool(notify_var.get())
 
         if not post_title or not post_details:
-            messagebox.showwarning(
-                "Missing Fields", "Please enter both a Title and Details for the update or event."
-            )
+            messagebox.showwarning("Missing Fields", "Please enter both a Title and Details for the update or event.")
             return
 
         attached = state["draft_attachment"]
@@ -281,11 +262,11 @@ def build_manage_club_view(parent, app):
             details=post_details,
             date_time=post_dt,
             room=post_room,
-            notify_members=should_notify,
             attachment=attachment_name,
             file_path=attachment_path,
         )
         club.posts.insert(0, new_post)
+        club.notify_members(new_post)
 
         if attached is not None:
             club.assets.append(attached)
@@ -298,11 +279,7 @@ def build_manage_club_view(parent, app):
         title_var.set("")
         details_text.delete("1.0", tk.END)
         datetime_var.set("")
-
-        notice = f"Published '{post_title}'."
-        if should_notify:
-            notice = f"{notice} Members notified."
-        messagebox.showinfo("Update Published", notice)
+        messagebox.showinfo("Update Published", f"Published '{post_title}'.")
 
     def handle_edit_club_details():
         club = state["club"]
@@ -316,21 +293,13 @@ def build_manage_club_view(parent, app):
         if club is not None and callable(open_details):
             open_details(club)
 
-    ttk.Button(
-        post_btn_row, text="Attach photo or video", command=handle_attach_post_media
-    ).pack(side="left", padx=(0, 8))
+    ttk.Button(post_btn_row, text="Attach photo or video", command=handle_attach_post_media).pack(side="left", padx=(0, 8))
     ttk.Button(post_btn_row, text="Publish", command=handle_publish).pack(side="left")
 
-    ttk.Button(
-        media_box, text="Upload asset", command=handle_upload_asset
-    ).grid(row=2, column=0, sticky="ew", pady=(8, 0))
+    ttk.Button(media_box, text="Upload asset", command=handle_upload_asset).grid(row=2, column=0, sticky="ew", pady=(8, 0))
 
-    ttk.Button(
-        top_actions, text="Edit club details", command=handle_edit_club_details
-    ).pack(side="left", padx=(0, 8))
-    ttk.Button(
-        top_actions, text="Back to club", command=handle_back_to_club
-    ).pack(side="left")
+    ttk.Button(top_actions, text="Edit club details", command=handle_edit_club_details).pack(side="left", padx=(0, 8))
+    ttk.Button(top_actions, text="Back to club", command=handle_back_to_club).pack(side="left")
 
     def open_manage_club(club):
         state["club"] = club

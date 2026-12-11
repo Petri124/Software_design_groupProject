@@ -13,12 +13,8 @@ def build_map_view(parent, app):
     map_main_frame.columnconfigure(1, weight=2)
     map_main_frame.rowconfigure(2, weight=1)
 
-    ttk.Label(map_main_frame, text="Find club rooms", style="Title.TLabel").grid(
-        row=0, column=0, columnspan=2, sticky="w"
-    )
-    ttk.Label(map_main_frame, text="Select a club to highlight its building and room.").grid(
-        row=1, column=0, columnspan=2, sticky="w", pady=(2, 12)
-    )
+    ttk.Label(map_main_frame, text="Find club rooms", style="Title.TLabel").grid(row=0, column=0, columnspan=2, sticky="w")
+    ttk.Label(map_main_frame, text="Select a club to highlight its building and room.").grid(row=1, column=0, columnspan=2, sticky="w", pady=(2, 12))
 
     left_panel = ttk.Frame(map_main_frame)
     left_panel.grid(row=2, column=0, sticky="nsew", padx=(0, 16))
@@ -27,9 +23,7 @@ def build_map_view(parent, app):
 
     ttk.Label(left_panel, text="Search rooms").grid(row=0, column=0, sticky="w")
     room_search_var = tk.StringVar()
-    ttk.Entry(left_panel, textvariable=room_search_var).grid(
-        row=1, column=0, sticky="ew", pady=(4, 10)
-    )
+    ttk.Entry(left_panel, textvariable=room_search_var).grid(row=1, column=0, sticky="ew", pady=(4, 10))
 
     room_list_container = ttk.Frame(left_panel)
     room_list_container.grid(row=2, column=0, sticky="nsew")
@@ -39,27 +33,19 @@ def build_map_view(parent, app):
     room_list_canvas = tk.Canvas(room_list_container, highlightthickness=0)
     room_list_canvas.grid(row=0, column=0, sticky="nsew")
 
-    room_list_scrollbar = ttk.Scrollbar(
-        room_list_container, orient="vertical", command=room_list_canvas.yview
-    )
+    room_list_scrollbar = ttk.Scrollbar(room_list_container, orient="vertical", command=room_list_canvas.yview)
     room_list_scrollbar.grid(row=0, column=1, sticky="ns")
     room_list_canvas.config(yscrollcommand=room_list_scrollbar.set)
 
     room_list_frame = ttk.Frame(room_list_canvas)
-    room_list_window_id = room_list_canvas.create_window(
-        (0, 0), window=room_list_frame, anchor="nw"
-    )
+    room_list_window_id = room_list_canvas.create_window((0, 0), window=room_list_frame, anchor="nw")
     room_list_frame.columnconfigure(0, weight=1)
 
     map_canvas = tk.Canvas(map_main_frame, highlightthickness=0)
     map_canvas.grid(row=2, column=1, sticky="nsew")
 
-    placeholder_id = map_canvas.create_text(
-        0, 0, text="MAP PLACEHOLDER · replace with the official campus map", fill="#374151"
-    )
-    highlight_id = map_canvas.create_text(
-        0, 0, text="", fill="#991b1b", font=("Arial", 12, "bold")
-    )
+    placeholder_id = map_canvas.create_text(0, 0, text="MAP PLACEHOLDER · official campus map", fill="#991b1b")
+    highlight_id = map_canvas.create_text(0, 0, text="", fill="#991b1b", font=("Arial", 12, "bold"))
 
     state = {"selected_club": None}
 
@@ -94,29 +80,23 @@ def build_map_view(parent, app):
             child.destroy()
 
         query = room_search_var.get().strip().lower()
-        matching = [
-            c for c in CLUBS if not query or query in f"{c.name} {c.category} {c.room}".lower()
-        ]
-
+        matching = []
+        for club in CLUBS:
+            searchable_text = f"{club.name} {club.category} {club.room}".lower()
+            matches_query = not query or query in searchable_text
+            if matches_query:
+                matching.append(club)
+                
         for idx, club in enumerate(matching):
             selected = state["selected_club"]
             is_selected = selected is not None and club.club_id == selected.club_id
-            card = ttk.Frame(
-                room_list_frame,
-                padding=10,
-                borderwidth=2 if is_selected else 1,
-                relief="solid" if is_selected else "groove",
-            )
+            card = ttk.Frame(room_list_frame, padding=10, borderwidth=2 if is_selected else 1, relief="solid" if is_selected else "groove",)
             card.grid(row=idx, column=0, sticky="ew", padx=(0, 4), pady=(0, 8))
             card.columnconfigure(0, weight=1)
 
             ttk.Label(card, text=club.name, style="CardTitle.TLabel").grid(row=0, column=0, sticky="w")
             ttk.Label(card, text=f"{club.category} · {club.room}").grid(row=1, column=0, sticky="w")
-            ttk.Button(
-                card,
-                text="Selected" if is_selected else "Locate",
-                command=make_map_club_command(club),
-            ).grid(row=0, column=1, rowspan=2, sticky="e", padx=(8, 0))
+            ttk.Button(card, text="Selected" if is_selected else "Locate", command=make_map_club_command(club),).grid(row=0, column=1, rowspan=2, sticky="e", padx=(8, 0))
 
         room_list_canvas.yview_moveto(0)
         room_list_canvas.update_idletasks()
