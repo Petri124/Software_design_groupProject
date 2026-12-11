@@ -93,9 +93,9 @@ def build_manage_club_view(parent, app):
 
         if not club.member_list:
             club.member_list = [
-                ClubMember("m1", "Jane Smith","",[], "She/her", "Member"),
-                ClubMember("m2", "John Smith","",[],"He/him", "Member"),
-                ClubMember("m3", "Alex Chen","",[],"They/them", "Member"),
+                ClubMember("m1", "Jane Smith", "", [], "She/her", "Member"),
+                ClubMember("m2", "John Smith", "", [], "He/him", "Member"),
+                ClubMember("m3", "Alex Chen", "", [], "They/them", "Member"),
             ]
 
         def make_remove_member_command(member_obj):
@@ -138,11 +138,13 @@ def build_manage_club_view(parent, app):
                     ],
                 )
                 if not new_name:
-                    return 
-                    ok, msg, size_kb, kind = validate_media_asset(new_name)
+                    return
+
+                ok, msg, size_kb, kind = validate_media_asset(new_name)
                 if not ok:
                     messagebox.showwarning("Invalid Media Asset", msg)
                     return
+
                 asset_obj.filename = os.path.basename(new_name)
                 asset_obj.file_path = new_name
                 asset_obj.size_kb = size_kb
@@ -263,7 +265,6 @@ def build_manage_club_view(parent, app):
             file_path=attachment_path,
         )
         club.posts.insert(0, new_post)
-        club.notify_members(new_post)
 
         if attached is not None:
             club.assets.append(attached)
@@ -277,8 +278,8 @@ def build_manage_club_view(parent, app):
         details_text.delete("1.0", tk.END)
         datetime_var.set("")
         notice = f"Published '{post_title}'."
+        should_notify = True
         if should_notify:
-
             club.notify_members(new_post)
             notice = f"{notice} Members notified."
         messagebox.showinfo("Update Published", notice)
@@ -323,3 +324,4 @@ def build_manage_club_view(parent, app):
             notebook.select(manage_tab)
 
     app["open_manage_club"] = open_manage_club
+    
