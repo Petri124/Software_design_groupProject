@@ -1,7 +1,7 @@
 import os
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
-from models import CATEGORIES, CLUBS, Club, MediaAsset, validate_media_asset, StudentProfile, Current_User
+from models import CATEGORIES, CLUBS, Club, MediaAsset, validate_media_asset, StudentProfile, Current_User, ClubMember
 
 
 
@@ -493,7 +493,9 @@ def build_club_details_view(parent, app):
             return
         club.joined = not club.joined
         if club.joined:
-            Current_User.add_membership(club)
+            new_membership = ClubMember(f"m{club.members+1}", Current_User.username, club.name,[])
+            Current_User.add_membership(new_membership)
+            club.member_list.append(new_membership)
             club.members += 1
         else:
 
@@ -521,7 +523,9 @@ def build_club_details_view(parent, app):
     def open_club_details(club, join=False):
         if join and not club.joined:
             club.joined = True
-            Current_User.add_membership(club)
+            new_membership = ClubMember(f"m{club.members + 1}", Current_User.username, club.name,[])
+            Current_User.add_membership(new_membership)
+            club.member_list.append(new_membership)
             club.members += 1
             refresh_discover = app.get("refresh_discover")
             if callable(refresh_discover):

@@ -1,6 +1,8 @@
 from dataclasses import dataclass, field
+from tkinter import messagebox
 import os
 
+from pyexpat.errors import messages
 
 ALLOWED_MEDIA_EXTENSIONS = {
     ".png",
@@ -14,18 +16,7 @@ ALLOWED_MEDIA_EXTENSIONS = {
 MAX_MEDIA_SIZE_KB = 10240  # 10 MB
 
 
-@dataclass
-class ClubMember:
-    member_id: str
-    name: str
-    pronouns: str = ""
-    role: str = "Member"
-    join_date: str = "2026-09-01"
 
-
-@dataclass
-class ClubExecutive(ClubMember):
-    role: str = "Executive"
 
 
 @dataclass
@@ -39,7 +30,6 @@ class Student:
         return self.verified
 
 
-
 @dataclass
 class ClubPost:
     title: str
@@ -50,7 +40,6 @@ class ClubPost:
     attachment: str = ""
     file_path: str = ""
 
-
 @dataclass
 class MediaAsset:
     asset_id: str
@@ -59,6 +48,31 @@ class MediaAsset:
     kind: str = "photo"
     file_path: str = ""
     size_kb: float = 0.0
+
+@dataclass
+class Notification:
+    title: str
+    club: str
+
+@dataclass
+class ClubMember:
+    member_id: str
+    name: str
+    club_name: str
+    notification_list: list[Notification]
+    pronouns: str = ""
+    role: str = "Member"
+    join_date: str = "2026-09-01"
+
+    def receive_notif(self, post: ClubPost):
+        new_notification = Notification(post.title, self.club_name)
+        self.notification_list.insert(0,new_notification)
+        #print(f"notif list len: {len(self.notification_list)}")
+
+
+@dataclass
+class ClubExecutive(ClubMember):
+    role: str = "Executive"
 
 
 @dataclass
@@ -94,20 +108,39 @@ class Club:
             self.room = room_label
         else:
             self.room = f"{building_name} {room_number}".strip()
+
+    def notify_members(self, clubpost: ClubPost):
+        for member in self.member_list:
+            member.receive_notif(clubpost)
+
+
 @dataclass
 class StudentProfile:
     student_number: int
     username: str
     password: str
-    memberships: list[Club]
+    pass_hint: str
+    memberships: list[ClubMember]
     bio: str = ""
-    def add_membership(self, clubID):
-        self.memberships.append(clubID)
+
+    def add_membership(self, membershipID):
+        self.memberships.append(membershipID)
+
+    #def get_notifs(self):
+    #    self.notifications.clear()
+    #    for club in self.memberships:
+    #        for post in club.posts:
+    #            self.notifications.insert(0, post)
 
     def change_password(self, new_password: str) -> bool:
         if len(new_password) >= 4:
             self.password = new_password
             return True
+        else:
+            messagebox.showerror(
+                "Error",
+                "password must be longer than 4 characters.",
+                )
         return False
 
 
@@ -149,5 +182,4 @@ CLUBS: list[Club] = [
 CATEGORIES = ["All", "Academic", "Arts", "Culture", "Games", "Sports"]
 
 #current user
-Current_User = StudentProfile(101010, "John doe", "sfnskjfsk",[],"hi im john")
-
+Current_User = StudentProfile(101010, "John doe", "snake","favorite_animal",[],"hi im john")
