@@ -4,11 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fdf2d6a4-118a-40d9-bcdd-2d4b1ada8b9c" name="Changes" comment="settings complete">
+    <list default="true" id="fdf2d6a4-118a-40d9-bcdd-2d4b1ada8b9c" name="Changes" comment="change password">
+      <change afterPath="$PROJECT_DIR$/notification_view.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/club_forms_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/club_forms_view.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/manage_club_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/manage_club_view.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/settings_view.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/profile_view.py" beforeDir="false" afterPath="$PROJECT_DIR$/profile_view.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,22 +39,22 @@
     &quot;assignee&quot;: &quot;Petri124&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/Petri124/Software_design_groupProject.git",
-    "accountId": "5edf419d-ffec-4870-985d-e772679a0b84"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Petri124/Software_design_groupProject.git&quot;,
+    &quot;accountId&quot;: &quot;5edf419d-ffec-4870-985d-e772679a0b84&quot;
   },
-  "recentNewPullRequestHead": {
-    "server": {
-      "useHttp": false,
-      "host": "github.com",
-      "port": null,
-      "suffix": null
+  &quot;recentNewPullRequestHead&quot;: {
+    &quot;server&quot;: {
+      &quot;useHttp&quot;: false,
+      &quot;host&quot;: &quot;github.com&quot;,
+      &quot;port&quot;: null,
+      &quot;suffix&quot;: null
     },
-    "owner": "Petri124",
-    "repository": "Software_design_groupProject"
+    &quot;owner&quot;: &quot;Petri124&quot;,
+    &quot;repository&quot;: &quot;Software_design_groupProject&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
 }</component>
@@ -65,12 +68,13 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.club_forms_view.executor": "Run",
     "Python.main.executor": "Run",
+    "Python.notification_view.executor": "Run",
     "Python.profile_view.executor": "Run",
     "Python.settings_view.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "#4 on portia",
+    "git-widget-placeholder": "portia",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -102,7 +106,8 @@
       <workItem from="1796360054941" duration="469000" />
       <workItem from="1796418675881" duration="970000" />
       <workItem from="1796438388292" duration="1221000" />
-      <workItem from="1796761394162" duration="38121000" />
+      <workItem from="1796761394162" duration="38289000" />
+      <workItem from="1796940121695" duration="17577000" />
     </task>
     <task id="LOCAL-00001" summary="profile updates">
       <option name="closed" value="true" />
@@ -200,7 +205,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796854922305</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="change password">
+      <option name="closed" value="true" />
+      <created>1796868971839</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1796868971839</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -224,13 +237,15 @@
     <MESSAGE value="membership display" />
     <MESSAGE value="settings" />
     <MESSAGE value="settings complete" />
-    <option name="LAST_COMMIT_MESSAGE" value="settings complete" />
+    <MESSAGE value="change password" />
+    <option name="LAST_COMMIT_MESSAGE" value="change password" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/PythonProject1$main.coverage" NAME="main Coverage Results" MODIFIED="1796343888841" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/main_py$profile_view.coverage" NAME="profile_view Coverage Results" MODIFIED="1796774784405" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/main_py$settings_view.coverage" NAME="settings_view Coverage Results" MODIFIED="1796848283301" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/main_py$notification_view.coverage" NAME="notification_view Coverage Results" MODIFIED="1796955904773" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/main_py$club_forms_view.coverage" NAME="club_forms_view Coverage Results" MODIFIED="1796779997200" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/main_py$main.coverage" NAME="main Coverage Results" MODIFIED="1796868827371" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/main_py$main.coverage" NAME="main Coverage Results" MODIFIED="1796957831752" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

@@ -1,13 +1,12 @@
 import tkinter as tk
 from tkinter import ttk
-from models import Club,StudentProfile, Current_User, CLUBS
+from models import ClubMember,StudentProfile, Current_User
 
 
 def build_profile_view(parent, app):
 
     parent.columnconfigure(0, weight=1)
     parent.rowconfigure(0, weight=1)
-
     profile_frame = ttk.Frame(parent, padding=10)
     profile_frame.pack(fill="both", expand="yes")
 
@@ -51,11 +50,11 @@ def build_profile_view(parent, app):
     ttk.Label(info_frame, text="Memberships", padding=5).grid(row=5, column=0, sticky="ew")
     membership_button = ttk.Button(info_frame, text="Refresh")
     membership_button.grid(row=5, column=1)
-    membership_tree = ttk.Treeview(info_frame, columns=("name", "room"), height=2, show="headings")
-    membership_tree.heading("name", text="Name", anchor="w")
-    membership_tree.heading("room", text="Room", anchor="w")
-    membership_tree.column("name", width=100)
-    membership_tree.column("room", width=100)
+    membership_tree = ttk.Treeview(info_frame, columns=("club", "member id"), height=2, show="headings")
+    membership_tree.heading("club", text="Club", anchor="w")
+    membership_tree.heading("member id", text="Member id", anchor="w")
+    membership_tree.column("club", width=100)
+    membership_tree.column("member id", width=100)
     membership_tree.grid(row=6, column=0)
 
     def edit_item(item, item_entry, button_val):
@@ -84,7 +83,7 @@ def build_profile_view(parent, app):
     def show_memberships():
         membership_tree.delete(*membership_tree.get_children())
         for membership in Current_User.memberships:
-            membership_tree.insert("", tk.END, values=(membership.name, membership.room))
+            membership_tree.insert("", tk.END, values=(membership.club_name, membership.member_id))
             # print(f"Item:{Current_User.memberships[item].title}")
 
     def get_student_id():

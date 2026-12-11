@@ -106,9 +106,9 @@ def build_manage_club_view(parent, app):
 
         if not club.member_list:
             club.member_list = [
-                ClubMember("m1", "Jane Smith", "She/her", "Member"),
-                ClubMember("m2", "John Smith", "He/him", "Member"),
-                ClubMember("m3", "Alex Chen", "They/them", "Member"),
+                ClubMember("m1", "Jane Smith","",[], "She/her", "Member"),
+                ClubMember("m2", "John Smith","",[],"He/him", "Member"),
+                ClubMember("m3", "Alex Chen","",[],"They/them", "Member"),
             ]
 
         def make_remove_member_command(member_obj):
@@ -298,9 +298,10 @@ def build_manage_club_view(parent, app):
         title_var.set("")
         details_text.delete("1.0", tk.END)
         datetime_var.set("")
-
         notice = f"Published '{post_title}'."
         if should_notify:
+
+            club.notify_members(new_post)
             notice = f"{notice} Members notified."
         messagebox.showinfo("Update Published", notice)
 
