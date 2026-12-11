@@ -12,8 +12,9 @@ from settings_view import build_settings_view
 
 
 from theme import apply_theme
+
 root = tk.Tk()
-root.title("Carleton Clubs")
+root.title("Carleton Club Finder")
 root.geometry("1000x600")
 root.columnconfigure(0, weight=1)
 root.rowconfigure(0, weight=1)
@@ -48,6 +49,7 @@ notebook.add(notifications_tab, text="Notifications")
 notebook.add(settings_tab, text="Settings")
 
 
+# shared dict passes to view builders for tab switching and cross-view callbacks
 app = {
     "notebook": notebook,
     "discover_tab": discover_tab,
@@ -71,15 +73,21 @@ build_profile_view(profile_tab, app)
 build_notifications_view(notifications_tab, app)
 build_settings_view(settings_tab, app)
 
+
+ # note which are secondary tabs
 SECONDARY_TABS = (club_details_tab, manage_club_tab, create_edit_club_tab)
 
+
+# checks if tabs not actively open are "secondary" and should be hidden
 def on_tab_changed(event):
     current_tab = notebook.select()
     for tab in SECONDARY_TABS:
         if str(tab) != current_tab:
             notebook.tab(tab, state="hidden")
 
+# checks secondary tabs everytime tab switches
+notebook.bind("<<NotebookTabChanged>>", on_tab_changed) 
 
-notebook.bind("<<NotebookTabChanged>>", on_tab_changed)
-root.mainloop()
+# runs application
+root.mainloop() 
 
